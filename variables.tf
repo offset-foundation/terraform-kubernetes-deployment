@@ -46,6 +46,12 @@ variable "timeout_delete" {
   default     = "10m"
 }
 
+variable "selector_labels" {
+  type        = map(string)
+  description = "Labels to use for the selector"
+  default     = {}
+}
+
 variable "labels" {
   type        = map(string)
   description = "Labels to add"

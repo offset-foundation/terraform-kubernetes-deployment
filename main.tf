@@ -9,11 +9,11 @@ terraform {
 }
 
 locals {
-  selector_labels = {
+  selector_labels = merge(var.selector_labels, {
     "app.kubernetes.io/name"     = lookup(var.labels, "app.kubernetes.io/name", var.object_prefix)
     "app.kubernetes.io/instance" = lookup(var.labels, "app.kubernetes.io/instance", var.image_tag)
     "app.kubernetes.io/part-of"  = lookup(var.labels, "app.kubernetes.io/part-of", var.object_prefix)
-  }
+  })
   common_labels = merge(var.labels, {
     "app.kubernetes.io/managed-by" = "terraform"
     "app.kubernetes.io/component"  = "deployment"
